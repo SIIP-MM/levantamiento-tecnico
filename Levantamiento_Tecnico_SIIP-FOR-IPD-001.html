@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Levantamiento de Información Técnica · SIIP-FOR-IPD-001</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-2:#123B75;
+    --navy-3:#1D4E8F;
+    --blue:#2F6FED;
+    --blue-soft:#EAF1FF;
+    --bg:#F2F5FA;
+    --card:#FFFFFF;
+    --border:#DDE5F0;
+    --text:#1B2432;
+    --muted:#66748A;
+    --good:#1E8E5A;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;}
+  h1,h2,h3,.brand{font-family:'Poppins',sans-serif;}
+
+  /* ---------- Topbar ---------- */
+  .topbar{
+    background:linear-gradient(120deg,var(--navy) 0%,var(--navy-3) 100%);
+    color:#fff;padding:22px 32px;display:flex;align-items:center;gap:18px;
+    box-shadow:0 6px 18px rgba(11,37,69,.25);
+    position:sticky;top:0;z-index:50;
+  }
+  .topbar img{height:46px;width:auto;background:#fff;border-radius:8px;padding:4px 8px;}
+  .topbar .titles{flex:1;min-width:0;}
+  .topbar h1{margin:0;font-size:19px;font-weight:600;letter-spacing:.2px;}
+  .topbar p{margin:2px 0 0;font-size:12.5px;color:#CFE0FF;}
+  .topbar .doc-code{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    padding:6px 12px;border-radius:8px;font-size:12px;text-align:right;line-height:1.4;
+  }
+  .topbar .doc-code b{display:block;font-size:13px;}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 90px;}
+  .progress-bar{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px 18px;margin-bottom:22px;display:flex;align-items:center;gap:14px;
+    box-shadow:0 2px 8px rgba(20,40,80,.05);
+  }
+  .progress-track{flex:1;height:8px;background:#EDF1F8;border-radius:6px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--navy-3));width:0%;transition:width .3s ease;}
+  .progress-label{font-size:12.5px;color:var(--muted);white-space:nowrap;font-weight:600;}
+
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    margin-bottom:20px;overflow:hidden;box-shadow:0 2px 10px rgba(20,40,80,.05);
+  }
+  .card-head{
+    background:var(--blue-soft);padding:14px 20px;border-bottom:1px solid var(--border);
+    display:flex;align-items:center;gap:10px;
+  }
+  .card-head .num{
+    background:var(--navy);color:#fff;font-size:12px;font-weight:700;
+    width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .card-head h2{margin:0;font-size:15px;color:var(--navy);font-weight:600;}
+  .card-body{padding:20px;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  @media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+  .field label{font-size:12.5px;font-weight:600;color:var(--navy-2);}
+  .field .hint{font-size:11px;color:var(--muted);font-weight:400;}
+  input[type=text],input[type=number],input[type=date],select,textarea{
+    border:1.5px solid var(--border);border-radius:8px;padding:9px 11px;font-size:13.5px;
+    font-family:'Inter',sans-serif;color:var(--text);background:#FBFDFF;transition:.15s;
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,237,.15);background:#fff;}
+  textarea{resize:vertical;min-height:60px;}
+  .with-btn{display:flex;gap:8px;}
+  .with-btn input{flex:1;}
+
+  .btn{
+    border:none;border-radius:8px;padding:9px 14px;font-size:12.5px;font-weight:600;cursor:pointer;
+    transition:.15s;font-family:'Inter',sans-serif;white-space:nowrap;
+  }
+  .btn-navy{background:var(--navy);color:#fff;}
+  .btn-navy:hover{background:var(--navy-2);}
+  .btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy);}
+  .btn-outline:hover{background:var(--blue-soft);}
+  .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);}
+  .btn-ghost:hover{background:#F5F8FC;}
+
+  fieldset{border:none;padding:0;margin:0;}
+  .env-box{border:1.5px dashed var(--border);border-radius:10px;padding:14px;background:#FAFCFF;}
+  .env-box h4{margin:0 0 10px;font-size:12.5px;color:var(--navy-2);}
+  .radio-row{display:flex;gap:16px;align-items:center;}
+  .radio-row label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--text);}
+  .radio-row input{accent-color:var(--navy);width:16px;height:16px;}
+
+  .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;}
+  .check-item{
+    display:flex;align-items:center;gap:9px;padding:9px 12px;border:1.5px solid var(--border);
+    border-radius:8px;background:#FBFDFF;cursor:pointer;transition:.15s;
+  }
+  .check-item:hover{border-color:var(--blue);background:var(--blue-soft);}
+  .check-item input{width:16px;height:16px;accent-color:var(--navy);}
+  .check-item span{font-size:13px;font-weight:500;}
+
+  /* image upload */
+  .img-upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:640px){.img-upload-grid{grid-template-columns:1fr;}}
+  .img-slot{
+    border:2px dashed var(--border);border-radius:10px;background:#FAFCFF;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-height:200px;padding:14px;text-align:center;cursor:pointer;position:relative;overflow:hidden;
+  }
+  .img-slot:hover{border-color:var(--blue);background:var(--blue-soft);}
+  .img-slot.has-img{border-style:solid;padding:8px;}
+  .img-slot img{max-width:100%;max-height:220px;border-radius:6px;object-fit:contain;}
+  .img-slot .placeholder{color:var(--muted);font-size:13px;}
+  .img-slot .placeholder svg{margin-bottom:8px;}
+  .img-slot input[type=file]{display:none;}
+  .img-slot .remove-btn{
+    position:absolute;top:8px;right:8px;background:rgba(11,37,69,.85);color:#fff;border:none;
+    border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:14px;display:none;
+  }
+  .img-slot.has-img .remove-btn{display:block;}
+  .img-caption{margin-top:8px;width:100%;}
+
+  /* signature */
+  .sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:640px){.sig-grid{grid-template-columns:1fr;}}
+  .sig-box{border:1.5px solid var(--border);border-radius:10px;padding:14px;background:#FAFCFF;}
+  .sig-box h4{margin:0 0 10px;font-size:12.5px;color:var(--navy-2);}
+  .sig-canvas-wrap{border:1.5px dashed var(--border);border-radius:8px;background:#fff;}
+  canvas.sig-canvas{width:100%;height:130px;display:block;touch-action:none;cursor:crosshair;border-radius:8px;}
+  .sig-actions{display:flex;justify-content:space-between;margin-top:8px;gap:8px;}
+
+  /* footer bar */
+  .footer-bar{
+    position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);
+    padding:14px 20px;display:flex;justify-content:center;gap:12px;box-shadow:0 -6px 18px rgba(20,40,80,.08);z-index:40;
+  }
+  .footer-bar .inner{max-width:980px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .status-msg{font-size:12.5px;color:var(--muted);}
+  .status-msg.ok{color:var(--good);font-weight:600;}
+
+  .overlay{
+    position:fixed;inset:0;background:rgba(11,37,69,.55);display:none;align-items:center;justify-content:center;z-index:100;
+  }
+  .overlay.show{display:flex;}
+  .overlay-box{background:#fff;border-radius:14px;padding:30px 36px;text-align:center;max-width:280px;}
+  .spinner{
+    width:38px;height:38px;border:4px solid var(--blue-soft);border-top-color:var(--navy);
+    border-radius:50%;margin:0 auto 14px;animation:spin 0.8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* print area kept off-screen */
+  #printArea{position:absolute;left:-99999px;top:0;}
+  .pdf-page{width:794px;background:#fff;padding:36px 40px;font-family:'Inter',sans-serif;color:#1B2432;}
+  .pdf-page table{width:100%;border-collapse:collapse;}
+  .pdf-page td,.pdf-page th{border:1px solid #B9C6DA;padding:6px 8px;font-size:11px;vertical-align:top;}
+  .pdf-header-table td{border:1px solid #0B2545;}
+  .pdf-section-title{
+    background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;padding:6px 10px;
+    margin:16px 0 0;border-radius:4px 4px 0 0;font-family:'Poppins',sans-serif;
+  }
+  .pdf-page .section-table{margin-bottom:2px;}
+  .pdf-label{font-weight:700;color:var(--navy-2);font-size:10.5px;}
+  .pdf-value{font-size:11px;color:#1B2432;min-height:14px;white-space:pre-wrap;}
+  .pdf-page img.sig-img{max-height:60px;}
+  .pdf-page img.sketch-img{max-width:100%;max-height:320px;object-fit:contain;}
+  .pdf-check{font-size:11px;}
+  .pdf-foot-note{font-size:9.5px;color:#4A5568;margin-top:14px;line-height:1.5;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <img src="data:image/png;base64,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" alt="Logo">
+  <div class="titles">
+    <h1>Levantamiento de Información Técnica</h1>
+    <p>Formulario digital para ingeniería de diseño &middot; genera el PDF listo para firma y entrega</p>
+  </div>
+  <div class="doc-code">
+    <b>SIIP-FOR-IPD-001</b>
+    Nivel de Rev: <span id="revNivelTop">A</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="progress-bar">
+    <div class="progress-label" id="progressLabel">0% completado</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <form id="liForm" onsubmit="return false;">
+
+    <!-- 1. Datos generales -->
+    <div class="card">
+      <div class="card-head"><div class="num">1</div><h2>Datos generales</h2></div>
+      <div class="card-body">
+        <div class="grid2">
+          <div class="field">
+            <label>Fecha de solicitud</label>
+            <div class="with-btn">
+              <input type="date" id="fechaSolicitud">
+              <button type="button" class="btn btn-outline" onclick="setToday('fechaSolicitud')">Hoy</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Contacto</label>
+            <input type="text" id="contacto" placeholder="Nombre del contacto en la empresa">
+          </div>
+          <div class="field">
+            <label>Cliente / Empresa</label>
+            <input type="text" id="cliente" placeholder="Razón social del cliente">
+          </div>
+          <div class="field">
+            <label>Proyecto</label>
+            <input type="text" id="proyecto" placeholder="Nombre o clave del proyecto">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Definición de la necesidad -->
+    <div class="card">
+      <div class="card-head"><div class="num">2</div><h2>Definición de la necesidad</h2></div>
+      <div class="card-body">
+        <div class="field">
+          <label>Necesidad del cliente</label>
+          <textarea id="necesidad" placeholder="Describe el problema o requerimiento planteado por el cliente"></textarea>
+        </div>
+        <div class="field">
+          <label>Uso final del producto / sistema</label>
+          <textarea id="usoFinal" placeholder="¿Dónde y cómo se utilizará el producto o sistema?"></textarea>
+        </div>
+        <div class="grid3">
+          <div class="field">
+            <label>Tipo de solicitud</label>
+            <select id="tipoSolicitud">
+              <option value="">Selecciona una opción</option>
+              <option>Fabricación</option>
+              <option>Reparación</option>
+              <option>Modificación</option>
+              <option>Diseño y fabricación</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Nivel de criticidad</label>
+            <select id="nivelCriticidad">
+              <option value="">Selecciona una opción</option>
+              <option>Bajo</option>
+              <option>Medio</option>
+              <option>Alto</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Nivel de urgencia</label>
+            <select id="nivelUrgencia">
+              <option value="">Selecciona una opción</option>
+              <option>Bajo</option>
+              <option>Medio</option>
+              <option>Alto</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Requisitos técnicos -->
+    <div class="card">
+      <div class="card-head"><div class="num">3</div><h2>Requisitos técnicos</h2></div>
+      <div class="card-body">
+        <div class="grid2">
+          <div class="field"><label>Material</label><input type="text" id="material"></div>
+          <div class="field"><label>Acabado</label><input type="text" id="acabado"></div>
+          <div class="field"><label>Tolerancias</label><input type="text" id="tolerancias"></div>
+          <div class="field"><label>Tratamiento</label><input type="text" id="tratamiento"></div>
+          <div class="field"><label>Normas aplicables</label><input type="text" id="normasAplicables"></div>
+        </div>
+
+        <div class="env-box" style="margin-bottom:16px;">
+          <h4>Condiciones de entorno</h4>
+          <div class="grid3">
+            <div class="field"><label>Temperatura</label><input type="text" id="temperatura" placeholder="ej. -10°C a 60°C"></div>
+            <div class="field">
+              <label>Vibración</label>
+              <div class="radio-row">
+                <label><input type="radio" name="vibracion" value="Sí"> Sí</label>
+                <label><input type="radio" name="vibracion" value="No"> No</label>
+              </div>
+            </div>
+            <div class="field"><label>Humedad / Agentes químicos</label><input type="text" id="humedad"></div>
+          </div>
+        </div>
+
+        <div class="env-box">
+          <h4>Dimensiones máximas de control</h4>
+          <div class="grid3">
+            <div class="field"><label>Largo máx (mm)</label><input type="number" id="largoMax"></div>
+            <div class="field"><label>Ancho máx (mm)</label><input type="number" id="anchoMax"></div>
+            <div class="field"><label>Alto máx (mm)</label><input type="number" id="altoMax"></div>
+          </div>
+          <div class="field" style="max-width:220px;"><label>Peso estimado (kg)</label><input type="number" id="pesoEstimado"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Restricciones del cliente -->
+    <div class="card">
+      <div class="card-head"><div class="num">4</div><h2>Restricciones del cliente</h2></div>
+      <div class="card-body">
+        <div class="grid2">
+          <div class="field">
+            <label>Fecha límite de cotización</label>
+            <div class="with-btn">
+              <input type="date" id="fechaLimite">
+              <button type="button" class="btn btn-outline" onclick="setToday('fechaLimite')">Hoy</button>
+            </div>
+          </div>
+          <div class="field"><label>Material / Marca</label><input type="text" id="materialMarca"></div>
+          <div class="field"><label>Presupuesto</label><input type="text" id="presupuesto" placeholder="ej. $50,000 MXN"></div>
+          <div class="field"><label>Proceso restringido</label><input type="text" id="procesoRestringido" placeholder="ej. No soldadura, no modificar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Análisis interno preliminar -->
+    <div class="card">
+      <div class="card-head"><div class="num">5</div><h2>Análisis interno preliminar</h2></div>
+      <div class="card-body">
+        <div class="field"><label>Riesgos técnicos</label><textarea id="riesgosTecnicos"></textarea></div>
+        <div class="field"><label>Riesgos de repetibilidad</label><textarea id="riesgosRepetibilidad"></textarea></div>
+      </div>
+    </div>
+
+    <!-- 6. Información entregada por el cliente -->
+    <div class="card">
+      <div class="card-head"><div class="num">6</div><h2>Información entregada por el cliente</h2></div>
+      <div class="card-body">
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" id="chkPlano"><span>Plano</span></label>
+          <label class="check-item"><input type="checkbox" id="chkEspecificacion"><span>Especificación técnica</span></label>
+          <label class="check-item"><input type="checkbox" id="chkMuestra"><span>Muestra física</span></label>
+          <label class="check-item"><input type="checkbox" id="chkCroquis"><span>Croquis o dimensiones levantadas</span></label>
+          <label class="check-item"><input type="checkbox" id="chkModelo3d"><span>Modelo 3D</span></label>
+          <label class="check-item"><input type="checkbox" id="chkFotografia"><span>Fotografía</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Croquis o dimensiones levantadas -->
+    <div class="card">
+      <div class="card-head"><div class="num">7</div><h2>Croquis o dimensiones levantadas (si aplica)</h2></div>
+      <div class="card-body">
+        <div class="img-upload-grid">
+          <div>
+            <div class="img-slot" id="imgSlot1" onclick="document.getElementById('imgFile1').click()">
+              <input type="file" id="imgFile1" accept="image/*" onchange="handleImage(1,this)">
+              <button type="button" class="remove-btn" onclick="event.stopPropagation();removeImage(1)">✕</button>
+              <div class="placeholder" id="imgPlaceholder1">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#66748A" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <div>Imagen 1 · toca para subir</div>
+              </div>
+              <img id="imgPreview1" style="display:none;">
+            </div>
+            <input type="text" class="img-caption" id="imgCaption1" placeholder="Descripción / cota de la imagen 1">
+          </div>
+          <div>
+            <div class="img-slot" id="imgSlot2" onclick="document.getElementById('imgFile2').click()">
+              <input type="file" id="imgFile2" accept="image/*" onchange="handleImage(2,this)">
+              <button type="button" class="remove-btn" onclick="event.stopPropagation();removeImage(2)">✕</button>
+              <div class="placeholder" id="imgPlaceholder2">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#66748A" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <div>Imagen 2 · toca para subir</div>
+              </div>
+              <img id="imgPreview2" style="display:none;">
+            </div>
+            <input type="text" class="img-caption" id="imgCaption2" placeholder="Descripción / cota de la imagen 2">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Firmas -->
+    <div class="card">
+      <div class="card-head"><div class="num">8</div><h2>Firmas</h2></div>
+      <div class="card-body">
+        <p style="font-size:12px;color:var(--muted);margin-top:0;">
+          La firma confirma que la información técnica y requisitos registrados corresponden a lo proporcionado o acordado con el cliente al momento del levantamiento.
+        </p>
+        <div class="sig-grid">
+          <div class="sig-box">
+            <h4>Cliente / Representante autorizado</h4>
+            <input type="text" id="nombreCliente" placeholder="Nombre completo" style="width:100%;margin-bottom:8px;">
+            <div class="sig-canvas-wrap"><canvas class="sig-canvas" id="sigCanvas1"></canvas></div>
+            <div class="sig-actions">
+              <span style="font-size:11px;color:var(--muted);">Firma con el dedo o el mouse</span>
+              <button type="button" class="btn btn-ghost" onclick="clearSig(1)">Limpiar</button>
+            </div>
+          </div>
+          <div class="sig-box">
+            <h4>Responsable de levantamiento técnico</h4>
+            <input type="text" id="nombreResponsable" placeholder="Nombre completo" style="width:100%;margin-bottom:8px;">
+            <div class="sig-canvas-wrap"><canvas class="sig-canvas" id="sigCanvas2"></canvas></div>
+            <div class="sig-actions">
+              <span style="font-size:11px;color:var(--muted);">Firma con el dedo o el mouse</span>
+              <button type="button" class="btn btn-ghost" onclick="clearSig(2)">Limpiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<div class="footer-bar">
+  <div class="inner">
+    <span class="status-msg" id="statusMsg">Completa el formulario para generar el PDF</span>
+    <div style="display:flex;gap:10px;">
+      <button type="button" class="btn btn-ghost" onclick="resetForm()">Limpiar todo</button>
+      <button type="button" class="btn btn-navy" id="generateBtn" onclick="generatePdf()">Generar PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="overlay-box">
+    <div class="spinner"></div>
+    <div style="font-weight:600;color:var(--navy);">Generando PDF…</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:4px;">Esto puede tardar unos segundos</div>
+  </div>
+</div>
+
+<!-- ================= PRINT / PDF TEMPLATE (hidden) ================= -->
+<div id="printArea"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const FORMATO_FECHA = "Jul 2026"; // fecha fija en que se creó este formato (no cambia con cada levantamiento)
+const RESPONSABLE_DOC = "Rubi Rubio"; // dueño/responsable oficial del formato (fijo, no cambia con quien firma en campo)
+const LOGO_B64 = "data:image/png;base64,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";
+
+/* ---------------- Init ---------------- */
+function setToday(id){
+  document.getElementById(id).valueAsDate = new Date();
+  updateProgress();
+}
+window.addEventListener('DOMContentLoaded', ()=>{
+  setToday('fechaSolicitud');
+  attachSignaturePad('sigCanvas1');
+  attachSignaturePad('sigCanvas2');
+  document.getElementById('liForm').addEventListener('input', updateProgress);
+  document.getElementById('liForm').addEventListener('change', updateProgress);
+  updateProgress();
+});
+
+/* ---------------- Progress ---------------- */
+function updateProgress(){
+  const form = document.getElementById('liForm');
+  const inputs = form.querySelectorAll('input[type=text], input[type=date], input[type=number], textarea, select');
+  let filled = 0, total = 0;
+  inputs.forEach(el=>{
+    total++;
+    if(el.value && el.value.trim() !== '') filled++;
+  });
+  const radios = form.querySelectorAll('input[name=vibracion]');
+  total++;
+  if([...radios].some(r=>r.checked)) filled++;
+  const pct = total ? Math.round((filled/total)*100) : 0;
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressLabel').textContent = pct+'% completado';
+}
+
+/* ---------------- Image upload ---------------- */
+const imageData = {1:null, 2:null};
+function handleImage(n, input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    imageData[n] = e.target.result;
+    const slot = document.getElementById('imgSlot'+n);
+    const preview = document.getElementById('imgPreview'+n);
+    const placeholder = document.getElementById('imgPlaceholder'+n);
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    placeholder.style.display = 'none';
+    slot.classList.add('has-img');
+    updateProgress();
+  };
+  reader.readAsDataURL(file);
+}
+function removeImage(n){
+  imageData[n] = null;
+  document.getElementById('imgFile'+n).value = '';
+  document.getElementById('imgPreview'+n).style.display = 'none';
+  document.getElementById('imgPlaceholder'+n).style.display = 'flex';
+  document.getElementById('imgSlot'+n).classList.remove('has-img');
+}
+
+/* ---------------- Signature pad ---------------- */
+const sigPads = {};
+function attachSignaturePad(canvasId){
+  const canvas = document.getElementById(canvasId);
+  function resize(){
+    const ratio = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * ratio;
+    canvas.height = rect.height * ratio;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(ratio, ratio);
+    ctx.strokeStyle = '#0B2545';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  }
+  resize();
+  let drawing = false, hasInk = false;
+  const ctx = canvas.getContext('2d');
+  function pos(e){
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {x: clientX-rect.left, y: clientY-rect.top};
+  }
+  function start(e){ drawing=true; hasInk=true; const p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); e.preventDefault(); }
+  function move(e){ if(!drawing) return; const p=pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); e.preventDefault(); }
+  function end(){ drawing=false; }
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, {passive:false});
+  canvas.addEventListener('touchmove', move, {passive:false});
+  canvas.addEventListener('touchend', end);
+  sigPads[canvasId] = { canvas, hasInk: ()=>hasInk, dataUrl: ()=> hasInk ? canvas.toDataURL('image/png') : null };
+}
+function clearSig(n){
+  const canvasId = 'sigCanvas'+n;
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  sigPads[canvasId].hasInkFlag = false;
+  attachSignaturePad(canvasId); // reset ink tracking
+}
+
+/* ---------------- Reset ---------------- */
+function resetForm(){
+  if(!confirm('¿Seguro que quieres limpiar todo el formulario?')) return;
+  document.getElementById('liForm').reset();
+  removeImage(1); removeImage(2);
+  clearSig(1); clearSig(2);
+  setToday('fechaSolicitud');
+  updateProgress();
+  document.getElementById('statusMsg').textContent = 'Completa el formulario para generar el PDF';
+  document.getElementById('statusMsg').classList.remove('ok');
+}
+
+/* ---------------- helpers ---------------- */
+function v(id){ const el = document.getElementById(id); return el && el.value ? el.value : ''; }
+function checked(id){ return document.getElementById(id).checked; }
+function fmtDate(iso){
+  if(!iso) return '';
+  const [y,m,d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}
+function esc(str){
+  return (str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function checkboxRow(label, isChecked){
+  return `<span class="pdf-check">${isChecked ? '☑' : '☐'} ${esc(label)}</span>`;
+}
+
+/* ---------------- Build printable pages ---------------- */
+function buildPrintHTML(){
+  const vibracion = document.querySelector('input[name=vibracion]:checked');
+  const vibracionVal = vibracion ? vibracion.value : '';
+
+  const headerTable = `
+  <table class="pdf-header-table" style="margin-bottom:14px;">
+    <tr>
+      <td style="width:90px;text-align:center;" rowspan="4"><img src="${LOGO_B64}" style="height:50px;"></td>
+      <td style="text-align:center;font-weight:700;font-family:'Poppins',sans-serif;font-size:14px;color:#0B2545;" colspan="2" rowspan="2">LEVANTAMIENTO DE INFORMACIÓN</td>
+      <td style="width:90px;"><b>Código:</b></td>
+      <td style="width:110px;">SIIP-FOR-IPD-001</td>
+    </tr>
+    <tr>
+      <td><b>Nivel de Rev:</b></td>
+      <td>A</td>
+    </tr>
+    <tr>
+      <td colspan="2" style="font-size:10px;"><b>Objetivo:</b> Recopilar y documentar la información técnica y requisitos del cliente para el análisis del proyecto.</td>
+      <td><b>Responsable:</b></td>
+      <td>${RESPONSABLE_DOC}</td>
+    </tr>
+    <tr>
+      <td colspan="2" style="font-size:10px;"><b>Alcance:</b> Aplica a todas las solicitudes de proyectos, fabricación, modificación o reparación de componentes.</td>
+      <td><b>Fecha Formato:</b></td>
+      <td>${FORMATO_FECHA}</td>
+    </tr>
+  </table>`;
+
+  const page1 = `
+  <div class="pdf-page">
+    ${headerTable}
+    <div class="pdf-section-title">1. Datos generales</div>
+    <table class="section-table"><tr>
+      <td class="pdf-label" style="width:22%;">Fecha de solicitud</td><td class="pdf-value" style="width:28%;">${fmtDate(v('fechaSolicitud'))}</td>
+      <td class="pdf-label" style="width:22%;">Contacto</td><td class="pdf-value" style="width:28%;">${esc(v('contacto'))}</td>
+    </tr><tr>
+      <td class="pdf-label">Cliente / Empresa</td><td class="pdf-value">${esc(v('cliente'))}</td>
+      <td class="pdf-label">Proyecto</td><td class="pdf-value">${esc(v('proyecto'))}</td>
+    </tr></table>
+
+    <div class="pdf-section-title">2. Definición de la necesidad</div>
+    <table class="section-table"><tr>
+      <td class="pdf-label" style="width:22%;">Necesidad del cliente</td><td class="pdf-value" colspan="3">${esc(v('necesidad'))}</td>
+    </tr><tr>
+      <td class="pdf-label">Uso final del producto/sistema</td><td class="pdf-value" colspan="3">${esc(v('usoFinal'))}</td>
+    </tr><tr>
+      <td class="pdf-label" style="width:22%;">Tipo de solicitud</td><td class="pdf-value" style="width:26%;">${esc(v('tipoSolicitud'))}</td>
+      <td class="pdf-label" style="width:22%;">Criticidad</td><td class="pdf-value">${esc(v('nivelCriticidad'))}</td>
+    </tr><tr>
+      <td class="pdf-label">Urgencia</td><td class="pdf-value">${esc(v('nivelUrgencia'))}</td><td></td><td></td>
+    </tr></table>
+
+    <div class="pdf-section-title">3. Requisitos técnicos</div>
+    <table class="section-table"><tr>
+      <td class="pdf-label" style="width:22%;">Material</td><td class="pdf-value" style="width:28%;">${esc(v('material'))}</td>
+      <td class="pdf-label" style="width:22%;">Acabado</td><td class="pdf-value" style="width:28%;">${esc(v('acabado'))}</td>
+    </tr><tr>
+      <td class="pdf-label">Tolerancias</td><td class="pdf-value">${esc(v('tolerancias'))}</td>
+      <td class="pdf-label">Tratamiento</td><td class="pdf-value">${esc(v('tratamiento'))}</td>
+    </tr><tr>
+      <td class="pdf-label">Normas aplicables</td><td class="pdf-value" colspan="3">${esc(v('normasAplicables'))}</td>
+    </tr><tr>
+      <td class="pdf-label">Temperatura</td><td class="pdf-value">${esc(v('temperatura'))}</td>
+      <td class="pdf-label">Vibración</td><td class="pdf-value">${esc(vibracionVal)}</td>
+    </tr><tr>
+      <td class="pdf-label">Humedad / Agentes químicos</td><td class="pdf-value" colspan="3">${esc(v('humedad'))}</td>
+    </tr><tr>
+      <td class="pdf-label">Dimensiones máx. (L x A x H) mm</td>
+      <td class="pdf-value">${esc(v('largoMax'))} x ${esc(v('anchoMax'))} x ${esc(v('altoMax'))}</td>
+      <td class="pdf-label">Peso estimado</td><td class="pdf-value">${esc(v('pesoEstimado'))} kg</td>
+    </tr></table>
+  </div>`;
+
+  const page2 = `
+  <div class="pdf-page">
+    ${headerTable}
+    <div class="pdf-section-title">4. Restricciones del cliente</div>
+    <table class="section-table"><tr>
+      <td class="pdf-label" style="width:22%;">Fecha límite de cotización</td><td class="pdf-value" style="width:28%;">${fmtDate(v('fechaLimite'))}</td>
+      <td class="pdf-label" style="width:22%;">Material/Marca</td><td class="pdf-value" style="width:28%;">${esc(v('materialMarca'))}</td>
+    </tr><tr>
+      <td class="pdf-label">Presupuesto</td><td class="pdf-value">${esc(v('presupuesto'))}</td>
+      <td class="pdf-label">Proceso restringido</td><td class="pdf-value">${esc(v('procesoRestringido'))}</td>
+    </tr></table>
+
+    <div class="pdf-section-title">5. Análisis interno preliminar</div>
+    <table class="section-table"><tr>
+      <td class="pdf-label" style="width:22%;">Riesgos técnicos</td><td class="pdf-value" colspan="3">${esc(v('riesgosTecnicos'))}</td>
+    </tr><tr>
+      <td class="pdf-label">Riesgos de repetibilidad</td><td class="pdf-value" colspan="3">${esc(v('riesgosRepetibilidad'))}</td>
+    </tr></table>
+
+    <div class="pdf-section-title">6. Información entregada por el cliente</div>
+    <table class="section-table"><tr>
+      <td style="width:50%;">${checkboxRow('Plano', checked('chkPlano'))}</td>
+      <td style="width:50%;">${checkboxRow('Especificación técnica', checked('chkEspecificacion'))}</td>
+    </tr><tr>
+      <td>${checkboxRow('Muestra física', checked('chkMuestra'))}</td>
+      <td>${checkboxRow('Croquis o dimensiones levantadas', checked('chkCroquis'))}</td>
+    </tr><tr>
+      <td>${checkboxRow('Modelo 3D', checked('chkModelo3d'))}</td>
+      <td>${checkboxRow('Fotografía', checked('chkFotografia'))}</td>
+    </tr></table>
+  </div>`;
+
+  const img1 = imageData[1] ? `<img class="sketch-img" src="${imageData[1]}"><div style="font-size:10px;text-align:center;color:#66748A;margin-top:4px;">${esc(v('imgCaption1'))}</div>` : `<div style="font-size:11px;color:#8A97AC;text-align:center;padding:40px 0;">Sin imagen adjunta</div>`;
+  const img2 = imageData[2] ? `<img class="sketch-img" src="${imageData[2]}"><div style="font-size:10px;text-align:center;color:#66748A;margin-top:4px;">${esc(v('imgCaption2'))}</div>` : `<div style="font-size:11px;color:#8A97AC;text-align:center;padding:40px 0;">Sin imagen adjunta</div>`;
+
+  const sig1 = sigPads['sigCanvas1'] && sigPads['sigCanvas1'].dataUrl() ? `<img class="sig-img" src="${sigPads['sigCanvas1'].dataUrl()}">` : `<div style="font-size:10px;color:#8A97AC;">(sin firma)</div>`;
+  const sig2 = sigPads['sigCanvas2'] && sigPads['sigCanvas2'].dataUrl() ? `<img class="sig-img" src="${sigPads['sigCanvas2'].dataUrl()}">` : `<div style="font-size:10px;color:#8A97AC;">(sin firma)</div>`;
+
+  const page3 = `
+  <div class="pdf-page">
+    ${headerTable}
+    <div class="pdf-section-title">7. Croquis o dimensiones levantadas (si aplica)</div>
+    <table class="section-table"><tr>
+      <td style="width:50%;text-align:center;">${img1}</td>
+      <td style="width:50%;text-align:center;">${img2}</td>
+    </tr></table>
+
+    <div class="pdf-foot-note">
+      La firma del presente documento confirma que la información técnica, requisitos y especificaciones registradas corresponden a lo proporcionado o acordado con el cliente al momento del levantamiento del proyecto. Cualquier cambio posterior podrá afectar costos, tiempos de entrega o alcance del servicio.
+    </div>
+
+    <div class="pdf-section-title" style="margin-top:14px;">Firmas</div>
+    <table class="section-table"><tr>
+      <td style="width:50%;text-align:center;padding:14px;">
+        <div style="font-weight:700;font-size:11px;color:#0B2545;margin-bottom:6px;">Cliente / Representante autorizado</div>
+        ${sig1}
+        <div style="border-top:1px solid #B9C6DA;margin-top:6px;padding-top:4px;font-size:10.5px;">${esc(v('nombreCliente')) || '&nbsp;'}</div>
+      </td>
+      <td style="width:50%;text-align:center;padding:14px;">
+        <div style="font-weight:700;font-size:11px;color:#0B2545;margin-bottom:6px;">Responsable de Levantamiento Técnico</div>
+        ${sig2}
+        <div style="border-top:1px solid #B9C6DA;margin-top:6px;padding-top:4px;font-size:10.5px;">${esc(v('nombreResponsable')) || '&nbsp;'}</div>
+      </td>
+    </tr></table>
+  </div>`;
+
+  return page1 + page2 + page3;
+}
+
+/* ---------------- Generate PDF ---------------- */
+async function generatePdf(){
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  document.getElementById('overlay').classList.add('show');
+
+  try{
+    const printArea = document.getElementById('printArea');
+    printArea.innerHTML = buildPrintHTML();
+
+    // allow images to load
+    await new Promise(r=>setTimeout(r, 200));
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF('p','mm','a4');
+    const pageWidthMm = 210, pageHeightMm = 297;
+    const pages = printArea.querySelectorAll('.pdf-page');
+    let pageIndex = 0;
+
+    for(const pageEl of pages){
+      const canvas = await html2canvas(pageEl, {scale:2, backgroundColor:'#ffffff', useCORS:true});
+      const imgData = canvas.toDataURL('image/jpeg', 0.95);
+      const imgHeightMm = canvas.height * pageWidthMm / canvas.width;
+      let heightLeft = imgHeightMm;
+      let position = 0;
+      let firstSlice = true;
+      while(heightLeft > -0.1){
+        if(pageIndex > 0) pdf.addPage();
+        pdf.addImage(imgData, 'JPEG', 0, position, pageWidthMm, imgHeightMm, undefined, 'FAST');
+        heightLeft -= pageHeightMm;
+        position -= pageHeightMm;
+        pageIndex++;
+        firstSlice = false;
+      }
+    }
+
+    const clienteName = v('cliente').trim().replace(/[^a-z0-9]+/gi,'_') || 'cliente';
+    const fecha = v('fechaSolicitud') || new Date().toISOString().slice(0,10);
+    pdf.save(`Levantamiento_${clienteName}_${fecha}.pdf`);
+
+    document.getElementById('statusMsg').textContent = '✓ PDF generado correctamente';
+    document.getElementById('statusMsg').classList.add('ok');
+  }catch(err){
+    console.error(err);
+    document.getElementById('statusMsg').textContent = 'Ocurrió un error al generar el PDF. Intenta de nuevo.';
+    document.getElementById('statusMsg').classList.remove('ok');
+    alert('Ocurrió un error al generar el PDF: ' + err.message);
+  }finally{
+    document.getElementById('overlay').classList.remove('show');
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
